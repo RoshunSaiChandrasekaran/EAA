@@ -1,0 +1,48 @@
+Hyperparameters: {'pop_size': 150, 'mutation_strength': 2.0, 'crossover_rate': 0.3, 'tournament_size': 8, 'crossover_type': 'uniform', 'survivor': 'plus', 'force_flip': True, 'mutation_type': 'standard', 'beta': 1.5}
+F18, run 1: best=4.2088, evaluations=5000
+F18, run 2: best=4.5788, evaluations=5000
+F18, run 3: best=4.0984, evaluations=5000
+F18, run 4: best=3.9936, evaluations=5000
+F18, run 5: best=3.8941, evaluations=5000
+F18, run 6: best=3.7994, evaluations=5000
+F18, run 7: best=3.9936, evaluations=5000
+F18, run 8: best=4.3253, evaluations=5000
+F18, run 9: best=4.7170, evaluations=5000
+F18, run 10: best=4.0984, evaluations=5000
+F18, run 11: best=4.7170, evaluations=5000
+F18, run 12: best=4.3253, evaluations=5000
+F18, run 13: best=3.9936, evaluations=5000
+F18, run 14: best=3.8941, evaluations=5000
+F18, run 15: best=3.9936, evaluations=5000
+F18, run 16: best=4.7170, evaluations=5000
+F18, run 17: best=4.2088, evaluations=5000
+F18, run 18: best=4.2088, evaluations=5000
+F18, run 19: best=5.0201, evaluations=5000
+F18, run 20: best=4.3253, evaluations=5000
+F18 mean/std/max: 4.255526788315979 0.32727191571287667 5.020080321285141
+Mean evaluations: 5000.0
+
+F23, run 1: best=7.0000, evaluations=10
+F23, run 2: best=7.0000, evaluations=71
+F23, run 3: best=7.0000, evaluations=350
+F23, run 4: best=7.0000, evaluations=169
+F23, run 5: best=7.0000, evaluations=7
+F23, run 6: best=7.0000, evaluations=24
+F23, run 7: best=7.0000, evaluations=120
+F23, run 8: best=7.0000, evaluations=357
+F23, run 9: best=7.0000, evaluations=397
+F23, run 10: best=7.0000, evaluations=163
+F23, run 11: best=7.0000, evaluations=202
+F23, run 12: best=7.0000, evaluations=68
+F23, run 13: best=7.0000, evaluations=25
+F23, run 14: best=7.0000, evaluations=81
+F23, run 15: best=7.0000, evaluations=7
+F23, run 16: best=7.0000, evaluations=77
+F23, run 17: best=7.0000, evaluations=101
+F23, run 18: best=7.0000, evaluations=31
+F23, run 19: best=7.0000, evaluations=123
+F23, run 20: best=7.0000, evaluations=69
+F23 mean/std/max: 7.0 0.0 7.0
+Mean evaluations: 122.6
+Runs reaching 7: 20 / 20
+

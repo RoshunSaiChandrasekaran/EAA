@@ -1,0 +1,20 @@
+[  2100 used] score=0.7270 per-problem=[0.454 1.   ] {'pop_size': 50, 'mutation_type': 'heavy', 'mutation_strength': 2.0, 'beta': 3.0, 'crossover_rate': 0.0, 'tournament_size': 2}
+[  4194 used] score=0.6767 per-problem=[0.353 1.   ] {'pop_size': 100, 'mutation_type': 'heavy', 'mutation_strength': 1.0, 'beta': 2.0, 'crossover_rate': 1.0, 'tournament_size': 3}
+[  6279 used] score=0.8072 per-problem=[0.614 1.   ] {'pop_size': 30, 'mutation_type': 'heavy', 'mutation_strength': 1.0, 'beta': 2.0, 'crossover_rate': 0.9, 'tournament_size': 5}
+[  8447 used] score=0.7802 per-problem=[0.56 1.  ] {'pop_size': 20, 'mutation_type': 'standard', 'mutation_strength': 3.0, 'beta': 3.0, 'crossover_rate': 1.0, 'tournament_size': 5}
+[ 10555 used] score=0.7270 per-problem=[0.454 1.   ] {'pop_size': 100, 'mutation_type': 'standard', 'mutation_strength': 1.5, 'beta': 3.0, 'crossover_rate': 0.0, 'tournament_size': 3}
+[ 12691 used] score=0.7167 per-problem=[0.433 1.   ] {'pop_size': 20, 'mutation_type': 'standard', 'mutation_strength': 3.0, 'beta': 1.5, 'crossover_rate': 0.3, 'tournament_size': 3}
+[ 14727 used] score=0.7508 per-problem=[0.502 1.   ] {'pop_size': 150, 'mutation_type': 'standard', 'mutation_strength': 1.5, 'beta': 2.0, 'crossover_rate': 0.0, 'tournament_size': 8}
+[ 16746 used] score=0.7217 per-problem=[0.443 1.   ] {'pop_size': 20, 'mutation_type': 'standard', 'mutation_strength': 1.5, 'beta': 2.0, 'crossover_rate': 0.0, 'tournament_size': 8}
+[ 18752 used] score=0.7217 per-problem=[0.443 1.   ] {'pop_size': 100, 'mutation_type': 'heavy', 'mutation_strength': 0.5, 'beta': 2.5, 'crossover_rate': 0.3, 'tournament_size': 5}
+[ 20833 used] score=0.7977 per-problem=[0.595 1.   ] {'pop_size': 150, 'mutation_type': 'standard', 'mutation_strength': 2.0, 'beta': 1.5, 'crossover_rate': 0.3, 'tournament_size': 8}
+[ 22936 used] score=0.7383 per-problem=[0.477 1.   ] {'pop_size': 50, 'mutation_type': 'heavy', 'mutation_strength': 1.0, 'beta': 1.5, 'crossover_rate': 0.6, 'tournament_size': 5}
+[ 25169 used] score=0.7383 per-problem=[0.477 1.   ] {'pop_size': 100, 'mutation_type': 'standard', 'mutation_strength': 1.0, 'beta': 2.0, 'crossover_rate': 0.6, 'tournament_size': 8}
+--> kept 2, best so far: {'pop_size': 30, 'mutation_type': 'heavy', 'mutation_strength': 1.0, 'beta': 2.0, 'crossover_rate': 0.9, 'tournament_size': 5}
+
+[ 35423 used] score=0.7583 per-problem=[0.517 1.   ] {'pop_size': 30, 'mutation_type': 'heavy', 'mutation_strength': 1.0, 'beta': 2.0, 'crossover_rate': 0.9, 'tournament_size': 5}
+[ 45663 used] score=0.7824 per-problem=[0.565 1.   ] {'pop_size': 150, 'mutation_type': 'standard', 'mutation_strength': 2.0, 'beta': 1.5, 'crossover_rate': 0.3, 'tournament_size': 8}
+--> kept 1, best so far: {'pop_size': 150, 'mutation_type': 'standard', 'mutation_strength': 2.0, 'beta': 1.5, 'crossover_rate': 0.3, 'tournament_size': 8}
+
+Total evaluations used: 45663
+BEST: {'crossover_type': 'uniform', 'survivor': 'plus', 'force_flip': True, 'pop_size': 150, 'mutation_type': 'standard', 'mutation_strength': 2.0, 'beta': 1.5, 'crossover_rate': 0.3, 'tournament_size': 8}
