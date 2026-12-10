@@ -5,9 +5,9 @@ Random permutations -> eval through IOH ->
 """
 
 import numpy as np
-from ioh import get_problem, ProblemClass
-from GA import GA as bitstring_GA
 
+from GA import GA as bitstring_GA
+from GA import create_problem
 from pathlib import Path
 from contextlib import redirect_stdout
 
@@ -161,7 +161,8 @@ def GA(problem, pop_size=100, mutation_strength=1.0,
             combined = np.vstack([population, offspring])
             combined_fitness = np.concatenate([fitness, offspring_fitness])
 
-            keep = np.argsort(-combined_fitness)[:pop_size]
+            #keep = np.argsort(-combined_fitness)[:pop_size]
+            keep = np.argsort(-combined_fitness, kind="stable")[:pop_size]
             population = combined[keep]
             fitness = combined_fitness[keep]
 
@@ -181,42 +182,55 @@ if __name__ == "__main__":
         with redirect_stdout(file):
             HP = dict(
                 pop_size=150,
-                mutation_strength=2.0,
-                crossover_rate=0.3,
+                mutation_strength=1.5,
+                crossover_rate=0.0,
                 tournament_size=8,
                 crossover_type="uniform",
                 survivor="plus",
                 force_flip=True,
                 mutation_type="standard",
-                beta=1.5,
+                beta=2.0,
             )
 
             print("Hyperparameters:", HP)
 
             for fid, dimension in [(18, 50), (23, 49)]:
-                problem = get_problem(fid,dimension=dimension,instance=1,problem_class=ProblemClass.PBO,)
+                problem, logger = create_problem(
+                    dimension=dimension,
+                    fid=fid
+                )
 
                 results = []
                 evaluation_counts = []
 
-                for run in range(20):
-                    GA(problem, seed=42 + run, max_evals=5000, **HP)
+                try:
+                    for run in range(20):
+                        GA(problem, seed=42 + run, max_evals=5000, **HP)
 
-                    best = problem.state.current_best.y
-                    evaluations = problem.state.evaluations
+                        best = problem.state.current_best.y
+                        evaluations = problem.state.evaluations
 
-                    results.append(best)
-                    evaluation_counts.append(evaluations)
+                        results.append(best)
+                        evaluation_counts.append(evaluations)
 
-                    print(f"F{fid}, run {run + 1}: "
-                          f"best={best:.4f}, evaluations={evaluations}")
-                    problem.reset()
+                        print(f"F{fid}, run {run + 1}: "
+                              f"best={best:.4f}, evaluations={evaluations}")
 
-                print(f"F{fid} mean/std/max:",np.mean(results),np.std(results),np.max(results),)
+                        problem.reset()
+
+                finally:
+                    logger.close()
+
+                print(f"F{fid} mean/std/max:",
+                      np.mean(results),
+                      np.std(results),
+                      np.max(results))
+
                 print("Mean evaluations:", np.mean(evaluation_counts))
 
                 if fid == 23:
-                    print("Runs reaching 7:",sum(value == 7 for value in results),"/ 20",)
+                    print("Runs reaching 7:",
+                          sum(value == 7 for value in results), "/ 20")
 
                 print()
 

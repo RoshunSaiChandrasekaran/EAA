@@ -83,7 +83,8 @@ def GA(problem: ioh.problem.PBO,
         if survivor == "plus":
             all_pop = np.vstack([pop, off])
             all_fit = np.concatenate([fit, off_fit])
-            keep = np.argsort(-all_fit)[:pop_size]  # best pop_size of parents+offspring
+            #keep = np.argsort(-all_fit)[:pop_size]  # best pop_size of parents+offspring
+            keep = np.argsort(-all_fit, kind="stable")[:pop_size]
             pop, fit = all_pop[keep], all_fit[keep]
         else:
             pop, fit = off, off_fit
@@ -108,9 +109,14 @@ if __name__ == "__main__":
     #HP = dict(pop_size=100, mutation_strength=1.0, crossover_rate=0.6, tournament_size=8,crossover_type="uniform", survivor="plus", force_flip=True)
     #HP = dict(pop_size=100, mutation_strength=1.0, crossover_rate=0.6, tournament_size=8,crossover_type="uniform", survivor="plus", force_flip=True,mutation_type="heavy", beta=2.5)
     #HP = dict(pop_size=20, mutation_strength=1.5, crossover_rate=0.0, tournament_size=8,crossover_type="uniform", survivor="plus", force_flip=True,mutation_type="standard")
-    HP = dict(pop_size=30, crossover_rate=0.9, tournament_size=5,
-          crossover_type="uniform", survivor="plus", force_flip=True,
-          mutation_type="heavy", beta=2.0)
+    HP = dict(pop_size=100,
+              crossover_rate=0.6,
+              tournament_size=8,
+              crossover_type="uniform",
+              survivor="plus",
+              force_flip=True,
+              mutation_type="standard",
+              beta=2.0,)
     print("Hyperparameters:", HP)
 
     F18, _logger = create_problem(dimension=50, fid=18)
