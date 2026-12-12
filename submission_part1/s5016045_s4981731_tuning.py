@@ -2,7 +2,7 @@
 Hyperparameter selection
 """
 
-from s5016045_ID2_GA import GA
+from s5016045_s4981731_GA import GA
 import numpy as np
 from ioh import get_problem, ProblemClass
 
