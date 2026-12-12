@@ -1,0 +1,55 @@
+Part II - Independent LIACS verification
+12 December 2026
+
+The LIACS rerun matched the reference evaluation counts in all 1,800 runs.
+Final best fitness agreed within tolerance in 1,756 runs (97.56%).
+
+Reference and rerun
+-------------------
+Repository: RoshunSaiChandrasekaran/EAA
+Reference branch: Part-2
+Reference commit: 5fc4ab5972816f485070ed91d98f4661886dc6c9
+Reference logs: data_es/run/
+LIACS archive: liacs-part2.zip (logs under run/)
+Archive SHA-256: 4bb463c3737c67f25c7938e6224170bb91393e3195b816aee80e7273832f1b9c
+LIACS host: homeowl, Ubuntu 24.04.5 LTS, x86_64
+LIACS environment: Python 3.12.3, NumPy 2.4.6, IOH 0.3.22
+
+Experiment
+----------
+We ran ES.py from the reference commit with its full benchmark settings.
+The (15 + 100)-ES used correlated mutation and intermediate recombination.
+We matched runs by BBOB function (1-24), dimension (2, 5, 20) and instance
+(1-25). Each combination had one run, capped at 10,000 times the dimension
+in function evaluations.
+
+Comparison
+----------
+Both sets contained 24 JSON files and 72 DAT traces. All 1,800 runs were
+within budget, and the number of trace blocks matched the metadata.
+Of the 96 files, 53 differed byte for byte. All files were present.
+
+We compared the logged best y values with math.isclose, using relative
+and absolute tolerances of 1e-8. Of the 44 differences beyond tolerance,
+12 occurred on F17 and 31 on F18. Those 43 absolute differences were
+below 3e-7. The remaining difference occurred on F4 (Bueche-Rastrigin),
+dimension 2, instance 17. Both runs used 20,000 evaluations.
+
+    Reference best y    7.347408984632529e-11
+    LIACS best y        0.07021325568237136
+
+Target-hitting times
+--------------------
+For this check we used 51 logarithmically spaced targets from 1e2 to 1e-8
+inclusive. For each target we compared the first logged evaluation where
+raw_y reached or fell below the target, treating unreached targets as
+infinite. All 600 runs in dimension 20 agreed at all 51 targets. Across
+all dimensions, only F4 in dimension 2, instance 17 differed, at 38 targets.
+
+Additional Mac check
+--------------------
+An earlier macOS ARM64 rerun with Python 3.11.3, NumPy 2.4.6 and IOH 0.4.2
+had 86 best-fitness differences beyond the same tolerance and 279 evaluation
+count differences against the reference. Repeating four selected cases on
+the Mac with IOH 0.3.22 reproduced the Mac results. The cause of the
+cross-environment differences remains unresolved.
