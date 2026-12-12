@@ -6,7 +6,7 @@ Runs every variant on the same functions / instances / seeds and reports
 Usage:  python compare.py                 (defaults below)
         python compare.py 20              (dimension 20)
 """
-import sys, os, itertools, csv
+import sys, os, itertools, csv, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from ioh import get_problem, ProblemClass
@@ -14,15 +14,22 @@ from ES import ES
 
 DIM = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 FUNCS = range(1, 25)          # all 24 BBOB functions
-INSTANCES = [1, 2, 3]
-RUNS = 1                      # runs per instance
+INSTANCES = list(range(1, 11))   # 10 instances
+RUNS = 3                      # runs per instance -> 30 runs per (variant, function)
 BASE = dict(mu=15, lam=100, sigma0=1.0, rho=2)
 
-# 12 variants: selection x sigma_mode x recombination (edit freely)
+# all combinations: selection x sigma_mode x recombination (18 variants)
 VARIANTS = {}
-for sel, sm, rc in itertools.product(["comma", "plus"], ["one", "individual"],
+for sel, sm, rc in itertools.product(["comma", "plus"], ["one", "individual", "correlated"],
                                      ["none", "intermediate", "global"]):
     VARIANTS[f"{sel}|{sm}|{rc}"] = dict(BASE, selection=sel, sigma_mode=sm, recomb=rc)
+
+# variants that are actually run (edit freely; use list(VARIANTS) to run all 18)
+KEEP = ["comma|individual|intermediate", "plus|individual|intermediate",
+        "comma|individual|global", "plus|one|global",
+        "comma|correlated|intermediate", "plus|correlated|intermediate",
+        "comma|correlated|global", "plus|correlated|global"]
+VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP}
 
 
 def job(args):
@@ -35,9 +42,11 @@ def job(args):
 if __name__ == "__main__":
     tasks = [(v, f, i, r) for v in VARIANTS for f in FUNCS for i in INSTANCES for r in range(RUNS)]
     print(f"{len(tasks)} runs, dimension {DIM}, {os.cpu_count()} cores")
+    t0 = time.time()
     with ProcessPoolExecutor() as ex:
         res = list(ex.map(job, tasks, chunksize=8))
 
+    print(f"finished in {time.time() - t0:.0f}s")
     os.makedirs("results", exist_ok=True)
     with open(f"results/compare_dim{DIM}.csv", "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["variant", "fid", "instance", "run", "gap"]); w.writerows(res)
