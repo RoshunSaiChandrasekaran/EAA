@@ -6,15 +6,15 @@
 | File | Purpose |
 | --- | --- |
 | `GA.py` | Supporting bitstring GA implementation for F18|
-| `s5016045_ID2_GA.py` | Combined GA implementation and final experiments on F18 and F23 |
-| `s5016045_ID2_tuning.py` | Hyperparameter tuning |
+| `s5016045_s4981731_GA.py` | Combined GA implementation and final experiments on F18 and F23 |
+| `s5016045_s4981731_tuning.py` | Hyperparameter tuning |
 | `requirements.txt`| Required Python dependencies|
 | `results/permutation_tuning.txt` | Hyperparameter tuning results |
 | `results/permutation_final_results.txt` | Final experimental results|
 | `data/run/` | F18 IOH logs |
 | `data/run-1/` | F23 IOH logs |
 
-Keep `GA.py` alongside `s5016045_ID2_GA.py` and `s5016045_ID2_tuning.py` in the submission directory.
+Keep `GA.py` alongside `s5016045_s4981731_GA.py` and `s5016045_s4981731_tuning.py` in the submission directory.
 
 ## Setup
 
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
  ## Run Hyperparameter Tuning
 
 ```bash
-python s5016045_ID2_tuning.py
+python s5016045_s4981731_tuning.py
 ```
 
 Tuning uses seed `1`. It evaluates 12 initial configurations and advances the two highest-scoring configurations to a second stage. 
@@ -41,7 +41,7 @@ The script writes its summary to `results/permutation_tuning.txt`.
 ## Run Final Experiments
 
 ```bash
-python s5016045_ID2_GA.py
+python s5016045_s4981731_GA.py
 ```
 
 The script runs 20 trials per problem on IOH instance `1`, using seeds `42` through `61` and a cap of 5,000 evaluations per trial. 
